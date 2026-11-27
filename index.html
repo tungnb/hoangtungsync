@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HoangTungSync cho Mac</title>
+<meta name="description" content="Đồng bộ ảnh, ghi chú, lịch, lời nhắc, danh bạ giữa máy Mac và điện thoại Huawei qua Wi-Fi, không qua máy chủ.">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.png" alt="">
+    <div>
+      <h1>HoangTungSync cho Mac</h1>
+    </div>
+  </header>
+  <p class="sub">Đồng bộ ảnh, ghi chú, lịch, lời nhắc và danh bạ giữa máy Mac và điện thoại Huawei (HarmonyOS) của bạn, trực tiếp qua Wi-Fi. Không tài khoản, không máy chủ trung gian.</p>
+
+  <p class="note">Miễn phí · macOS 14 trở lên · Mac Apple Silicon và Intel · khoảng 1,5 MB · tải trực tiếp từ GitHub, không qua App Store</p>
+
+  <h2>Cách 1 (nên dùng): cài bằng một lệnh</h2>
+  <div class="card">
+    <ol>
+      <li>Mở app <b>Terminal</b> trên Mac (bấm ⌘ + Phím cách, gõ <i>Terminal</i>, Enter).</li>
+      <li>Dán dòng dưới đây rồi bấm Enter:</li>
+    </ol>
+    <pre id="cmd">curl -fsSL https://tungnb.github.io/hoangtungsync/cai-dat.sh | bash</pre>
+    <button class="btn" id="copy" type="button">Chép lệnh</button>
+    <p class="note">Lệnh này tải bản mới nhất từ GitHub, kiểm tra tệp tải về, chép app vào Applications rồi mở. Muốn cập nhật thì chạy lại đúng lệnh đó. Bạn có thể <a href="cai-dat.sh">đọc nội dung lệnh</a> trước khi chạy.</p>
+  </div>
+
+  <h2>Cách 2: tải tệp DMG rồi tự cài</h2>
+  <div class="card">
+    <a class="btn" href="https://github.com/tungnb/hoangtungsync/releases/latest/download/HoangTungSync.dmg">Tải HoangTungSync.dmg</a>
+    <ol>
+      <li>Mở tệp <b>HoangTungSync.dmg</b> vừa tải, kéo <b>HoangTungSync</b> vào thư mục <b>Applications</b>.</li>
+      <li>Mở HoangTungSync từ Applications. Lần đầu macOS báo không xác minh được nhà phát triển: bấm <b>Xong</b>.</li>
+      <li>Vào <b>Cài đặt hệ thống → Quyền riêng tư &amp; Bảo mật</b>, kéo xuống cuối, bấm <b>Vẫn mở</b> ở dòng nhắc tới HoangTungSync, rồi nhập mật khẩu máy.</li>
+    </ol>
+    <p class="note">Vì sao có bước này: bản Mac chưa được Apple công chứng (cần tài khoản nhà phát triển trả phí). Cách 1 không gặp bước này.</p>
+  </div>
+
+  <h2>Sau khi mở lần đầu</h2>
+  <ul>
+    <li>Biểu tượng hai mũi tên xuất hiện trên thanh menu, góc trên bên phải màn hình, và cửa sổ mã ghép nối tự mở.</li>
+    <li>macOS sẽ hỏi quyền Ảnh, Lịch, Lời nhắc, Danh bạ, Ghi chú, mạng nội bộ và Keychain. Bấm <b>Cho phép</b> với những loại bạn muốn đồng bộ.</li>
+    <li>Sau mỗi lần cập nhật app, macOS có thể hỏi lại các quyền này; nếu điện thoại báo không kết nối được thì ghép nối lại.</li>
+  </ul>
+
+  <h2>Ghép nối với điện thoại</h2>
+  <ol>
+    <li>Cài <b>HoangTungSync</b> trên điện thoại Huawei.</li>
+    <li>Nối Mac và điện thoại vào cùng một mạng Wi-Fi.</li>
+    <li>Trên Mac: bấm biểu tượng HoangTungSync trên thanh menu → <b>Ghép nối điện thoại…</b> Một mã QR hiện ra.</li>
+    <li>Trên điện thoại: mở HoangTungSync → <b>Quét mã ghép nối</b> → quét mã trên màn hình Mac → <b>Ghép nối</b>.</li>
+  </ol>
+  <p class="note">Mã QR chỉ dùng được một lần và hết hạn sau 5 phút. Mỗi máy Mac ghép với một điện thoại.</p>
+
+  <h2>An toàn</h2>
+  <ul>
+    <li>Dữ liệu đi thẳng giữa hai máy của bạn trong mạng Wi-Fi, được mã hoá TLS. Không có bản sao nào trên máy chủ của chúng tôi.</li>
+    <li>Điện thoại chỉ kết nối với đúng máy Mac đã quét mã; máy khác trong cùng Wi-Fi không đọc được và không giả làm Mac được.</li>
+    <li>Muốn ngắt: thanh menu → <b>Huỷ ghép nối…</b> trên Mac, hoặc Cài đặt → Máy Mac → <b>Huỷ ghép nối</b> trên điện thoại.</li>
+  </ul>
+
+  <h2>Gỡ cài đặt</h2>
+  <p>Thoát HoangTungSync từ thanh menu rồi kéo app trong Applications vào Thùng rác. Dữ liệu tạm của app nằm ở <code>~/Library/Application Support/AnhSync</code>; xoá thư mục đó nếu muốn dọn sạch.</p>
+
+  <footer><a href="quyen-rieng-tu.html">Chính sách quyền riêng tư</a> · <a href="https://github.com/tungnb/hoangtungsync/releases">Các bản phát hành</a> · <a href="https://github.com/tungnb/hoangtungsync/issues">Báo lỗi, góp ý</a></footer>
+<script>
+document.getElementById('copy').addEventListener('click', function () {
+  var b = this;
+  navigator.clipboard.writeText(document.getElementById('cmd').textContent).then(function () {
+    b.textContent = 'Đã chép';
+    setTimeout(function () { b.textContent = 'Chép lệnh'; }, 2000);
+  });
+});
+</script>
+</main>
+</body>
+</html>
